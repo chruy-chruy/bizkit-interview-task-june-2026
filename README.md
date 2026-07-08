@@ -77,16 +77,16 @@ When you're done working, you can leave the virtual environment with `deactivate
 
 ## Your tasks
 
-### 1. The double-booking bug
+### 1. The double-booking bug - fixed
 A customer reported they were able to **book the same camera for dates that overlap an existing booking** — which shouldn't be allowed. Reproduce it, find the cause, and fix it. *(There's already a booking for the Canon DSLR Camera from Jan 10–15 in the data — a good place to start.)*
 
-### 2. The PHP 0 booking bug
+### 2. The PHP 0 booking bug - fixed
 Some bookings are coming out with a **total of PHP 0.00**, and short rentals are being undercharged. Figure out why and fix it. *(Reminder: rentals are billed inclusively — both the start and end day count, so a same-day rental is 1 day.)*
 
-### 3. Add a rule: no booking equipment under maintenance
+### 3. Add a rule: no booking equipment under maintenance - fixed
 Equipment can have a status of `maintenance` (the HD Projector is one). Right now it can still be booked and still shows up as available. **Add the rule that maintenance equipment cannot be booked**, and make sure it no longer appears as available. Think about all the places this rule needs to apply.
 
-### 4. The frontend price bug
+### 4. The frontend price bug - fixed
 On the booking page, change the **start** date and the total updates. Change the **end** date and it... doesn't always. Find and fix it so the total stays correct.
 
 ### 5. A short write-up (`NOTES.md`)

@@ -62,12 +62,14 @@ def parse_date(value):
 
 def rental_days(from_date, to_date):
     """Number of days a rental covers."""
-    return (to_date - from_date).days
+    #fixed the logic to correctly calculate the number of rental days, including both start and end dates.
+    return (to_date - from_date).days + 1
 
 
 def dates_overlap(start_a, end_a, start_b, end_b):
     """True if date range A overlaps date range B."""
-    return start_b <= start_a <= end_b
+    #Fixed the logic to correctly check for overlap between two date ranges.
+    return start_b <= end_a and end_b >= start_a
 
 
 def find_conflicting_booking(equipment_id, from_date, to_date, bookings):
@@ -98,7 +100,9 @@ def index():
 
 @app.route("/api/equipment")
 def list_equipment():
-    return jsonify(EQUIPMENT)
+    #Return only available equipment for booking
+    available_equipment = [item for item in EQUIPMENT if item["status"] == "available"]
+    return jsonify(available_equipment)
 
 
 @app.route("/api/bookings")
